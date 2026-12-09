@@ -1,6 +1,7 @@
 {
   "mode": "snapshot",
+  "smsApiBase": "",
   "repo": "https://github.com/vivarium-collective/viva-sbml-decomposition",
-  "commit": "c5ebe130f62c1f195499c1b214fc9d99fd551639",
+  "commit": "dd4d5b94379d5508f49a210f67a68388383b1525",
   "generated_from_ref": "main"
 }
