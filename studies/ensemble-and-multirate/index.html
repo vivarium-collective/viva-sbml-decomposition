@@ -16,19 +16,32 @@
 </head>
 <body>
 <main class="study-page">
+
+
+<div class="study-sticky-head" id="study-head">
 <header class="study-header">
-  <div style="display:flex; align-items:center; gap:14px; justify-content:space-between;">
-  <div style="display:flex; align-items:center; gap:12px; min-width:0; flex-wrap:wrap">
-  <h1 class="study-title" style="margin:0">
-    <span class="study-name" id="study-name" data-slug="ensemble-and-multirate" data-study-kind="computational" title="ensemble-and-multirate">Ensemble throughput and multi-rate scheduling</span>
+  
+  <div class="study-head-bar">
     
-  </h1>
-    
+    <button type="button" id="study-back-embed" class="btn-mini" title="Back to all studies"
+            aria-label="Back to all studies"
+            style="display:none; margin-right:auto; align-items:center; gap:4px">&larr; Back</button>
     <span id="study-axis-markers" data-slug="ensemble-and-multirate" style="display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap"></span>
-  </div>
-  <span class="study-header-actions" style="display:inline-flex; gap:6px; flex-shrink:0; align-items:center;">
     
-    
+    <span class="study-dl study-export-wrap" style="position:relative; display:inline-flex; align-self:center">
+      <button type="button" id="study-export-btn" class="btn-mini" aria-haspopup="true" aria-expanded="false" title="Shortcuts — open in the browser or download (report, notebook, figures)">Shortcuts ▾</button>
+      <div id="study-export-menu" role="menu" style="display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);z-index:70;min-width:190px;padding:4px">
+        <div class="study-export-sec">Report</div>
+        <button type="button" id="study-report-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportOpen(event, 'ensemble-and-multirate')">Open in browser</button>
+        <button type="button" id="study-report-dl" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyReportDownload(event, 'ensemble-and-multirate')">Download HTML</button>
+        <div class="study-export-sec">Notebook</div>
+        <button type="button" id="study-nb-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookOpen(event, 'ensemble-and-multirate')">Open in browser</button>
+        <button type="button" id="study-dl-notebook" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyNotebookFromCard(event, 'ensemble-and-multirate', 'sbml-decomposition')">Download .ipynb</button>
+        <div class="study-export-sec">Figures</div>
+        <button type="button" id="study-fig-open" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresOpen(event, 'ensemble-and-multirate')">Open in browser</button>
+        <button type="button" id="study-dl-figures" role="menuitem" class="btn-mini study-export-item" onclick="window._vivStudyFiguresFromCard(event, 'ensemble-and-multirate')">Download (zip)</button>
+      </div>
+    </span>
     
     <span id="study-nav" class="study-nav" data-investigation="sbml-decomposition" style="display:none">
       <button type="button" id="study-prev" class="btn-mini study-nav-btn" title="Previous study" aria-label="Previous study">←</button>
@@ -38,9 +51,24 @@
       </span>
       <button type="button" id="study-next" class="btn-mini study-nav-btn" title="Next study" aria-label="Next study">→</button>
     </span>
-  </span>
   </div>
+  <h1 class="study-title" style="margin:0">
+    <span class="study-name" id="study-name" data-slug="ensemble-and-multirate" data-study-kind="computational" title="ensemble-and-multirate" data-edit-kind="study" data-edit-field="title" data-edit-value="Ensemble throughput and multi-rate scheduling" data-edit-label="Title">Ensemble throughput and multi-rate scheduling</span>
+  </h1>
+  <p id="study-question-headline" class="study-question-headline q-collapsed" title="When many instances of the monolithic model are run together, (a) as a same-rate parameter ensemble does vivarium orchestration on a real parallel backend (Ray) deliver a genuine throughput speedup, and (b) as a genuinely multi-rate ensemble (each instance on a different interval) does process-bigraph #270&#39;s event-heap scheduler beat the stock scan loop as the process count grows, while staying bit-identical?" data-edit-kind="study" data-edit-field="question" data-edit-value="When many instances of the monolithic model are run together, (a) as a same-rate parameter ensemble does vivarium orchestration on a real parallel backend (Ray) deliver a genuine throughput speedup, and (b) as a genuinely multi-rate ensemble (each instance on a different interval) does process-bigraph #270&#39;s event-heap scheduler beat the stock scan loop as the process count grows, while staying bit-identical?" data-edit-multiline data-edit-label="Question"><button type="button" class="q-toggle" aria-expanded="false" title="Show / hide the research question" onclick="window._toggleStudyQuestion && window._toggleStudyQuestion(event)"><span class="q-glyph">Q</span><span class="q-caret" aria-hidden="true">▸</span></button><span class="study-question-headline-text">When many instances of the monolithic model are run together, (a) as a same-rate parameter ensemble does vivarium orchestration on a real parallel backend (Ray) deliver a genuine throughput speedup, and (b) as a genuinely multi-rate ensemble (each instance on a different interval) does process-bigraph #270&#39;s event-heap scheduler beat the stock scan loop as the process count grows, while staying bit-identical?</span></p>
 </header>
+<script>
+// Collapsible research question: toggle the one-line clamp on the Q headline.
+// stopPropagation so clicking the Q glyph never opens the inline-edit on the <p>.
+window._toggleStudyQuestion = function (ev) {
+  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+  var p = document.getElementById('study-question-headline');
+  if (!p) return;
+  var collapsed = p.classList.toggle('q-collapsed');
+  var btn = p.querySelector('.q-toggle');
+  if (btn) btn.setAttribute('aria-expanded', String(!collapsed));
+};
+</script>
 
 
 
@@ -48,9 +76,6 @@
 
 
 
-
-
-<p id="study-question-headline" class="study-question-headline"><span class="q-glyph">Q</span> When many instances of the monolithic model are run together, (a) as a same-rate parameter ensemble does vivarium orchestration on a real parallel backend (Ray) deliver a genuine throughput speedup, and (b) as a genuinely multi-rate ensemble (each instance on a different interval) does process-bigraph #270&#39;s event-heap scheduler beat the stock scan loop as the process count grows, while staying bit-identical?</p>
 
 <nav class="study-tabs" aria-label="Study sections">
   
@@ -60,7 +85,7 @@
   </button>
   <button class="study-pillar" data-kind="visualize" onclick="_setStudyTab('visualize')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg>
-    <span class="pillar-label">Visualizations</span>
+    <span class="pillar-label">Figures</span>
   </button>
   <button class="study-pillar" data-kind="compose" onclick="_setStudyTab('compose')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="17" cy="19" r="2"/><line x1="10.1" y1="10.7" x2="6.4" y2="7.2"/><line x1="14" y1="11.2" x2="17.2" y2="8.4"/><line x1="12.9" y1="13.9" x2="16.1" y2="17.3"/></svg>
@@ -72,21 +97,32 @@
   </button>
   <button class="study-pillar" data-kind="audit" onclick="_setStudyTab('audit')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg>
-    <span class="pillar-label">Audit</span>
+    <span class="pillar-label">Tests</span>
   </button>
   <button class="study-pillar" data-kind="conclusions" onclick="_setStudyTab('conclusions')">
     <svg class="pillar-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 8.2v7.6"/><path d="M6 12h6a4 4 0 0 0 4-4V11"/></svg>
     <span class="pillar-label">Decide</span>
   </button>
-  
-  <span class="study-dl study-export-wrap" style="margin-left:auto; align-self:center; position:relative; display:inline-flex">
-    <button type="button" id="study-export-btn" class="btn-mini" aria-haspopup="true" aria-expanded="false" title="Download this study's figures or a runnable notebook">↓ Export ▾</button>
-    <div id="study-export-menu" role="menu" style="display:none;position:absolute;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.14);z-index:70;min-width:200px;padding:4px">
-      <button type="button" id="study-dl-figures" role="menuitem" class="study-jump-item" onclick="window._vivStudyFiguresFromCard(event, 'ensemble-and-multirate')">Download figures</button>
-      <button type="button" id="study-dl-notebook" role="menuitem" class="study-jump-item" onclick="window._vivStudyNotebookFromCard(event, 'ensemble-and-multirate', 'sbml-decomposition')">Download notebook</button>
-    </div>
-  </span>
 </nav>
+</div>
+
+
+
+
+<script>
+// Collapse the sticky header to a single-line (cut-off) title when scrolled — the
+// badges + question hide and the tabs stay pinned at top. Classic position:sticky
+// "stuck" detector: top:-1px makes the header clip 1px once pinned, so its
+// IntersectionObserver ratio drops below 1 exactly when it becomes stuck. Works
+// regardless of which ancestor is the scroll container.
+(function () {
+  var head = document.getElementById('study-head');
+  if (!head || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    head.classList.toggle('scrolled', es[0].intersectionRatio < 1);
+  }, { threshold: [1] }).observe(head);
+})();
+</script>
 <style>
 /* Task 4: header restructure — kind tag, promoted question, tightened status row.
    The 6-axis stepper + gate-status colors below are carried over verbatim from
@@ -96,8 +132,43 @@
 .study-kind-tag.study-kind-biological{background:#ecfdf5;color:#065f46}
 .study-kind-tag.study-kind-computational{background:#eff6ff;color:#1e40af}
 .study-kind-tag.study-kind-theoretical{background:#faf5ff;color:#6b21a8}
-.study-question-headline{margin:6px 0 0 0;font-size:1.05em;line-height:1.5;color:#1e293b;font-family:Georgia,"Times New Roman",serif}
-.study-question-headline .q-glyph{display:inline-block;font-size:0.78em;font-weight:700;font-family:ui-monospace,monospace;color:#64748b;background:#f1f5f9;padding:1px 7px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.study-question-headline{margin:2px 0 0 0;font-size:0.85em;line-height:1.35;color:#475569;font-family:Georgia,"Times New Roman",serif;padding-right:40px}
+/* Park the inline-edit ✎ in a reserved right gutter so it never lands over the
+   question text (the pencil is an absolutely-positioned child of the editable). */
+.study-question-headline>.ie-pencil{right:6px;top:1px}
+h1.study-title .study-name.ie-editable{padding-right:36px}
+h1.study-title .study-name>.ie-pencil{right:4px;top:6px}
+.study-question-headline .q-glyph{display:inline-block;font-size:0.78em;font-weight:700;font-family:ui-monospace,monospace;color:#64748b;background:#f1f5f9;padding:1px 7px;border-radius:4px;margin-right:0;vertical-align:middle}
+/* Collapsible research question. Default collapsed (one clamped line) keeps the
+   header compact; the Q button / caret expands it. */
+.q-toggle{border:none;background:transparent;padding:0;margin-right:7px;cursor:pointer;display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.q-toggle:hover .q-glyph{background:#e2e8f0;color:#334155}
+.q-caret{font-size:0.6em;color:#94a3b8;transition:transform .15s ease}
+.study-question-headline:not(.q-collapsed) .q-caret{transform:rotate(90deg)}
+.study-question-headline.q-collapsed .study-question-headline-text{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;opacity:.72}
+/* Compact + cleaner header: one-line title, right-aligned action bar, pinned tabs. */
+.study-head-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.study-header{padding-bottom:2px}
+/* Title shows IN FULL at rest (wraps), a bit tighter than the old huge block. */
+h1.study-title{font-size:1.35em;line-height:1.26;font-weight:700}
+.study-question-headline{margin:3px 0 0 0;padding-right:40px}
+/* One sticky header+tabs unit that pins to the top of the scroll area. The generic
+   `header{position:sticky}` rule is neutralised on the inner header so ONLY this
+   wrapper pins; top:-1px feeds the "stuck" detector in the script above. */
+.study-sticky-head{position:sticky;top:-1px;z-index:50;background:#fff;box-shadow:0 1px 0 #e2e8f0}
+.study-sticky-head > header.study-header{position:static;z-index:auto;box-shadow:none}
+.study-tabs{background:transparent}
+/* Collapsed (scrolled) state: hide the action bar + question and shrink the title
+   to one cut-off line — the section tabs stay pinned at the top. */
+#study-head.scrolled .study-head-bar,
+#study-head.scrolled #study-question-headline{display:none}
+#study-head.scrolled > header.study-header{padding-top:8px;padding-bottom:2px}
+#study-head.scrolled h1.study-title{font-size:1.02em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* Study Export menu — styled to match the investigation-level ↓ Export menu
+   exactly: grey uppercase section labels + full-width, left-aligned, stacked
+   text-link items (not inline pills). Mirrors walkthrough.js `_sec` + `_mi`. */
+.study-export-sec{padding:6px 8px 2px;font-size:0.72em;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#94a3b8}
+.study-export-item{display:block;width:100%;text-align:left;border:none;background:transparent}
 .status-detail-panel{margin:0;padding:2px 0;background:transparent;border:none;border-radius:0;font-size:0.92em}
 .status-detail-row{display:flex;align-items:center;gap:8px;padding:3px 0}
 .status-detail-axis{min-width:140px;color:#475569;font-size:0.9em}
@@ -235,6 +306,9 @@
 /* findings */
 .findings-section{padding:14px 16px;background:#fafbff;border:1px solid #c7d2fe;border-radius:8px}
 .finding-card{padding:12px 14px;margin:10px 0;border:1px solid #e2e8f0;border-left:5px solid #6366f1;border-radius:6px;background:#fff}
+/* Brief highlight when an item is reached via a ?ev= evidence deep-link. */
+.ev-flash{animation:ev-flash-kf 1.9s ease-out;scroll-margin-top:12px}
+@keyframes ev-flash-kf{0%{box-shadow:0 0 0 3px #fbbf24}70%{box-shadow:0 0 0 3px rgba(251,191,36,0.45)}100%{box-shadow:0 0 0 0 rgba(251,191,36,0)}}
 .finding-card.finding-status-confirms{border-left-color:#10b981}
 .finding-card.finding-status-partial{border-left-color:#f59e0b}
 .finding-card.finding-status-contradicts{border-left-color:#dc2626}
@@ -543,7 +617,7 @@
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Claim</h2>
-      <p class="ctr-text">A Ray ensemble of monoliths gives a real 7.5x wall-clock speedup on 16 cores — the one study where vivarium wins on speed; libroadrunner does NOT release the GIL, so in-process threads cannot (they backfire). Separately, process-bigraph #270&#39;s event-heap scheduler is bit-identical to the stock scan loop (same math, different tick order) and its wall-clock advantage grows monotonically with P on a genuinely multi-rate composite — measured 0.98x at P=4 (heap bookkeeping with nothing to gain), crossing over near P~50-64, to 1.64x at P=256 on real libroadrunner/CVODE instances. The per-process CVODE integration dominates the per-tick scan until P reaches the low hundreds, so the multiplier is modest at the P a unit test can afford; it is reported as measured, and the regime where it grows large (hundreds-to-thousands of cheap processes) is #270&#39;s own 4.8x@P=100 -&gt; 46x@P=1000 micro-benchmark, cited not reproduced.</p>
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="claim" data-edit-value="A Ray ensemble of monoliths gives a real 7.5x wall-clock speedup on 16 cores — the one study where vivarium wins on speed; libroadrunner does NOT release the GIL, so in-process threads cannot (they backfire). Separately, process-bigraph #270&#39;s event-heap scheduler is bit-identical to the stock scan loop (same math, different tick order) and its wall-clock advantage grows monotonically with P on a genuinely multi-rate composite — measured 0.98x at P=4 (heap bookkeeping with nothing to gain), crossing over near P~50-64, to 1.64x at P=256 on real libroadrunner/CVODE instances. The per-process CVODE integration dominates the per-tick scan until P reaches the low hundreds, so the multiplier is modest at the P a unit test can afford; it is reported as measured, and the regime where it grows large (hundreds-to-thousands of cheap processes) is #270&#39;s own 4.8x@P=100 -&gt; 46x@P=1000 micro-benchmark, cited not reproduced." data-edit-multiline data-edit-label="Claim">A Ray ensemble of monoliths gives a real 7.5x wall-clock speedup on 16 cores — the one study where vivarium wins on speed; libroadrunner does NOT release the GIL, so in-process threads cannot (they backfire). Separately, process-bigraph #270&#39;s event-heap scheduler is bit-identical to the stock scan loop (same math, different tick order) and its wall-clock advantage grows monotonically with P on a genuinely multi-rate composite — measured 0.98x at P=4 (heap bookkeeping with nothing to gain), crossing over near P~50-64, to 1.64x at P=256 on real libroadrunner/CVODE instances. The per-process CVODE integration dominates the per-tick scan until P reaches the low hundreds, so the multiplier is modest at the P a unit test can afford; it is reported as measured, and the regime where it grows large (hundreds-to-thousands of cheap processes) is #270&#39;s own 4.8x@P=100 -&gt; 46x@P=1000 micro-benchmark, cited not reproduced.</p>
       
     </div>
 
@@ -551,15 +625,15 @@
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Background</h2>
       <div class="ctr-meta">
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Question</span> <span class="ctr-meta-item">When many instances of the monolithic model are run together, (a) as a same-rate parameter ensemble does vivarium orchestration on a real parallel backend (Ray) deliver a genuine throughput speedup, and (b) as a genuinely multi-rate ensemble (each instance on a different interval) does process-bigraph #270&#39;s event-heap scheduler beat the stock scan loop as the process count grows, while staying bit-identical?</span></div>
-        <div class="ctr-meta-row"><span class="ctr-meta-k">Hypothesis</span> <span class="ctr-meta-item">A Ray-backed same-rate ensemble of monoliths delivers a real wall-clock speedup (libroadrunner does not release the GIL, so only OS-process parallelism helps); and the #270 heap scheduler runs the SAME math as the scan loop (bit-identical) with a wall-clock advantage that grows with the instance count P on a multi-rate ensemble.</span></div>
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Question</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="question" data-edit-value="When many instances of the monolithic model are run together, (a) as a same-rate parameter ensemble does vivarium orchestration on a real parallel backend (Ray) deliver a genuine throughput speedup, and (b) as a genuinely multi-rate ensemble (each instance on a different interval) does process-bigraph #270&#39;s event-heap scheduler beat the stock scan loop as the process count grows, while staying bit-identical?" data-edit-multiline data-edit-label="Question">When many instances of the monolithic model are run together, (a) as a same-rate parameter ensemble does vivarium orchestration on a real parallel backend (Ray) deliver a genuine throughput speedup, and (b) as a genuinely multi-rate ensemble (each instance on a different interval) does process-bigraph #270&#39;s event-heap scheduler beat the stock scan loop as the process count grows, while staying bit-identical?</span></div>
+        <div class="ctr-meta-row"><span class="ctr-meta-k">Hypothesis</span> <span class="ctr-meta-item" data-edit-kind="study" data-edit-field="hypothesis" data-edit-value="A Ray-backed same-rate ensemble of monoliths delivers a real wall-clock speedup (libroadrunner does not release the GIL, so only OS-process parallelism helps); and the #270 heap scheduler runs the SAME math as the scan loop (bit-identical) with a wall-clock advantage that grows with the instance count P on a multi-rate ensemble." data-edit-multiline data-edit-label="Hypothesis">A Ray-backed same-rate ensemble of monoliths delivers a real wall-clock speedup (libroadrunner does not release the GIL, so only OS-process parallelism helps); and the #270 heap scheduler runs the SAME math as the scan loop (bit-identical) with a wall-clock advantage that grows with the instance count P on a multi-rate ensemble.</span></div>
       </div>
     </div>
     
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Model &amp; approach</h2>
-      <p class="ctr-text">Fan the monolith out into same-rate and multi-rate ensembles and measure the real Ray speedup and the heap-vs-scan scheduler advantage.</p>
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="objective" data-edit-value="Fan the monolith out into same-rate and multi-rate ensembles and measure the real Ray speedup and the heap-vs-scan scheduler advantage." data-edit-multiline data-edit-label="Objective">Fan the monolith out into same-rate and multi-rate ensembles and measure the real Ray speedup and the heap-vs-scan scheduler advantage.</p>
       <div class="ctr-meta">
         <div class="ctr-meta-row"><span class="ctr-meta-k">Model</span> <code>baseline</code>, <code>multirate</code><a class="ov-tablink" href="#" onclick="_setStudyTab('compose');return false;">model →</a></div>
         
@@ -575,7 +649,8 @@
 
     <div class="ctr-block">
       <h2 class="overview-label ctr-h">Result</h2>
-      <p class="ctr-text"></p>
+      
+      <p class="ctr-text" data-edit-kind="study" data-edit-field="result" data-edit-value="" data-edit-multiline data-edit-label="Result"></p>
       
       
       <div class="ov-metrics">
@@ -827,12 +902,23 @@
 
 
 <section class="study-tab-panel" data-kind="compose" id="panel-compose" hidden>
-  <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
-    <h2 class="overview-label" style="margin:0">Model composition</h2>
-    
-    <button type="button" class="btn-mini" onclick="window._vivStudyNotebookFromCard(event, 'ensemble-and-multirate', 'sbml-decomposition')" title="Download a runnable Jupyter notebook for THIS study — its composite + editable parameters + figures">↓ notebook</button>
+  
+  <div class="model-subtabs" role="tablist" aria-label="Model sections">
+    <button type="button" class="model-subtab active" data-modelsub="composition" role="tab" aria-selected="true" onclick="_setModelSubtab('composition')">Composition</button>
+    <button type="button" class="model-subtab" data-modelsub="loom" role="tab" aria-selected="false" onclick="_setModelSubtab('loom')">Loom</button>
+    <button type="button" class="model-subtab" data-modelsub="variants" role="tab" aria-selected="false" onclick="_setModelSubtab('variants')">Variants</button>
+    <button type="button" class="model-subtab" data-modelsub="interventions" role="tab" aria-selected="false" onclick="_setModelSubtab('interventions')">Interventions</button>
+    <button type="button" class="model-subtab" data-modelsub="readouts" role="tab" aria-selected="false" onclick="_setModelSubtab('readouts')">Readouts</button>
   </div>
 
+  
+  <div class="model-subpanel" data-modelsubpanel="loom" hidden>
+    <div id="model-loom-mount" class="model-loom-mount">
+      <div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading the interactive model diagram…</span></div>
+    </div>
+  </div>
+
+  <div class="model-subpanel active" data-modelsubpanel="composition">
   
   
   <div id="model-composite-cards" class="model-composite-cards" data-study="ensemble-and-multirate"
@@ -940,17 +1026,99 @@
 
   
   
-
   
 
   
-  
-  
-  
-
-
 
   
+  
+  
+  
+  </div>
+
+  
+  <div class="model-subpanel" data-modelsubpanel="variants" hidden>
+  <div class="overview-section" id="study-variants-section">
+    <p class="msub-intro">A <strong>variant</strong> is a copy of a baseline model with a few parameters changed, run and compared against the baseline. Everything else stays fixed.</p>
+    
+    <div class="msub-empty">No variants yet. Add one below to perturb the baseline and compare against it.</div>
+    
+    
+    <form class="study-variant-add-form msub-addcard" onsubmit="return _submitStudyVariantAdd(this)">
+      <div class="msub-addcard-title">Add a variant</div>
+      <div class="msub-field-grid">
+        <label class="msub-field">
+          <span class="msub-lbl">Name</span>
+          <input name="name" required pattern="[a-zA-Z0-9_-]+" placeholder="hi-dnaa" class="msub-input mono">
+          <span class="msub-hint">letters, numbers, - and _</span>
+        </label>
+        <label class="msub-field">
+          <span class="msub-lbl">Based on</span>
+          <select name="base_composite" class="msub-input">
+            <option value="baseline">baseline</option><option value="multirate">multirate</option>
+          </select>
+          <span class="msub-hint">the baseline this variant perturbs</span>
+        </label>
+        <label class="msub-field msub-field-wide">
+          <span class="msub-lbl">Parameter overrides</span>
+          <input name="overrides" placeholder='{"k_synth": 2.0}' class="msub-input mono">
+          <span class="msub-hint">JSON object of parameter → value; leave blank for none</span>
+        </label>
+      </div>
+      <div class="msub-addcard-foot">
+        <button type="submit" class="action-btn primary">+ Add variant</button>
+        <span class="study-variant-add-status msub-status"></span>
+      </div>
+    </form>
+    
+  </div>
+  </div>
+
+  
+  <div class="model-subpanel" data-modelsubpanel="interventions" hidden>
+  <div class="overview-section" id="study-interventions-section">
+    <p class="msub-intro">An <strong>intervention</strong> is a named, described perturbation applied in this study (e.g. a knockout) — the conceptual change you are testing, documented alongside the model.</p>
+    
+    <div class="msub-empty">No interventions yet. Add one below.</div>
+    
+    <form class="study-intervention-add-form msub-addcard" onsubmit="return _submitStudyInterventionAdd(this)">
+      <div class="msub-addcard-title">Add an intervention</div>
+      <div class="msub-field-grid">
+        <label class="msub-field">
+          <span class="msub-lbl">Name</span>
+          <input name="name" required pattern="[a-zA-Z0-9_-]+" placeholder="knockout-dnaA" class="msub-input mono">
+          <span class="msub-hint">letters, numbers, - and _</span>
+        </label>
+        <label class="msub-field msub-field-wide">
+          <span class="msub-lbl">Description</span>
+          <input name="description" placeholder="what the intervention does" class="msub-input">
+          <span class="msub-hint">a short, human-readable summary</span>
+        </label>
+        
+        <label class="msub-field">
+          <span class="msub-lbl">Runs via variant</span>
+          <select name="variant" class="msub-input">
+            <option value="">— none (documented only) —</option>
+            
+          </select>
+          <span class="msub-hint">a variant makes it runnable</span>
+        </label>
+        <label class="msub-field msub-field-wide">
+          <span class="msub-lbl">Parameter overrides</span>
+          <input name="overrides" placeholder='{"dnaA": 0}' class="msub-input mono">
+          <span class="msub-hint">JSON object of parameter → value (optional record of the perturbation)</span>
+        </label>
+      </div>
+      <div class="msub-addcard-foot">
+        <button type="submit" class="action-btn primary">+ Add intervention</button>
+        <span class="study-intervention-add-status msub-status"></span>
+      </div>
+    </form>
+  </div>
+  </div>
+
+  
+  <div class="model-subpanel" data-modelsubpanel="readouts" hidden>
   <div class="overview-section" id="model-readouts-section">
     <h3>Readouts</h3>
 
@@ -979,6 +1147,7 @@
     
   </div>
   </div>
+  </div>
 
 </section>
 
@@ -996,10 +1165,16 @@
 
 <div id="sim-run-actions" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px 0">
   <button type="button" id="study-run-current-spec" class="action-btn" title="Run this study's CURRENT baseline spec (POST /api/study-run-baseline) as a brand-new run">▶ Run current spec</button>
+  
+  
+  <label for="study-run-steps" style="font-size:0.8em;color:#475569;display:inline-flex;align-items:center;gap:4px" title="How many steps to run. Blank = the study/workspace default.">
+    steps <input type="number" id="study-run-steps" min="1" step="1" placeholder="default" style="width:5.5em;font-size:0.9em;padding:2px 4px">
+  </label>
   <button type="button" id="study-reproduce" class="btn-mini" title="Replay this study's most recent run's RECORDED manifest verbatim (POST /api/study-reproduce) — ignores any study.yaml edits made since">↻ Reproduce</button>
   
-  <button type="button" id="study-run-composite" class="btn-mini" title="Dispatch a specific process-bigraph composite_id to the remote compute backend (pbg-native multi_node/mbp, or the Nextflow campaign path) — advanced, independent of this study's own pinned baseline">⚙ Dispatch composite</button>
 </div>
+
+<div id="study-published-rerun" style="display:none;margin:0 0 16px 0"></div>
 
 <div class="overview-section" id="simulations-section">
   <div id="study-sim-table" style="overflow-x:auto"><div class="viv-loading"><span class="viv-loading-spin" aria-hidden="true"></span><span>Loading simulations…</span></div></div>
@@ -1013,6 +1188,12 @@
 <div class="overview-section" id="results-section">
   
   <div id="results-summary" data-study="ensemble-and-multirate" style="margin:0 0 16px"></div>
+
+  
+  <div id="gate-results-section" data-study="ensemble-and-multirate" style="margin:0 0 22px" hidden>
+    <h4>Gate results <span class="muted" style="font-size:0.8em;font-weight:normal">— each acceptance test's value, graded from run data</span></h4>
+    <div id="gate-results"></div>
+  </div>
 
   <h4>Latest run preview <span class="muted" style="font-size:0.8em;font-weight:normal">— downsampled sparkline + first/last/min/max per store</span></h4>
   <div id="results-preview" data-study="ensemble-and-multirate">
@@ -1063,6 +1244,9 @@
 
 
 <section class="study-tab-panel" data-kind="audit" id="panel-audit" hidden>
+
+  
+  <div id="audit-status-strip" data-slug="ensemble-and-multirate" style="margin:0 0 16px 0"></div>
 
   
   <div id="audit-readiness" data-slug="ensemble-and-multirate" style="margin:0 0 18px 0">
@@ -1128,11 +1312,7 @@
     <div class="tests-header">
       <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
         <button id="run-tests-btn" class="btn-primary">Run tests</button>
-        <div class="tests-summary muted" id="tests-summary">— no test results yet —</div>
-      </div>
-      <div class="tests-config" style="margin-top: 6px;">
-        <span class="badge">auto_discover: <code id="tests-auto-discover">true</code></span>
-        <span class="badge">data_source: <code id="tests-data-source">latest_run</code></span>
+        <div class="tests-summary muted" id="tests-summary">Not run yet</div>
       </div>
     </div>
 
@@ -1165,6 +1345,8 @@
         
         <span class="muted" style="font-size:0.78em">requires: <code>True</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="real-parallel-speedup" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The ensemble study must show a genuine parallel win on OS processes. Measured 7.52× → PASS.</div>
       
@@ -1174,6 +1356,46 @@
         
         <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"detail": "Ray ensemble speedup vs serial (n=8 instances, 16 cores)", "kind": "efficiency"}
 pass_if: {"detail": "\u003e= 2.0", "op": "threshold"}</pre>
+      </details>
+      
+      
+      
+      
+      <details class="study-bt-grading" data-test-name="real-parallel-speedup" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="real-parallel-speedup"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
       </details>
       
       
@@ -1204,6 +1426,8 @@ pass_if: {"detail": "\u003e= 2.0", "op": "threshold"}</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>True</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="gil-bound-needs-processes" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">libroadrunner does not release the GIL, so in-process threads cannot parallelize. Measured 0.99× → confirms Ray&#39;s separate processes are the only path.</div>
       
@@ -1213,6 +1437,46 @@ pass_if: {"detail": "\u003e= 2.0", "op": "threshold"}</pre>
         
         <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"detail": "in-process ThreadPool(8) speedup for the same work", "kind": "efficiency"}
 pass_if: {"detail": "\u003c= 1.1", "op": "threshold"}</pre>
+      </details>
+      
+      
+      
+      
+      <details class="study-bt-grading" data-test-name="gil-bound-needs-processes" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="gil-bound-needs-processes"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
       </details>
       
       
@@ -1243,6 +1507,8 @@ pass_if: {"detail": "\u003c= 1.1", "op": "threshold"}</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>True</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="scan-equals-heap" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">process-bigraph #270&#39;s heap scheduler must be bit-identical to the scan loop (only tick order differs). Verified True at P=4..256 → PASS.</div>
       
@@ -1252,6 +1518,46 @@ pass_if: {"detail": "\u003c= 1.1", "op": "threshold"}</pre>
         
         <pre style="background:#fff; padding:8px; margin:4px 0 0 0; border:1px solid #e2e8f0; border-radius:3px; overflow-x:auto;">measure: {"detail": "max |\u0394| in final state between scheduler=\u0027scan\u0027 and scheduler=\u0027heap\u0027, at every measured P", "kind": "correctness"}
 pass_if: {"detail": "== 0", "op": "threshold"}</pre>
+      </details>
+      
+      
+      
+      
+      <details class="study-bt-grading" data-test-name="scan-equals-heap" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="scan-equals-heap"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
       </details>
       
       
@@ -1282,6 +1588,8 @@ pass_if: {"detail": "== 0", "op": "threshold"}</pre>
         
         <span class="muted" style="font-size:0.78em">requires: <code>True</code></span>
         
+        
+        <button type="button" class="action-btn study-behavior-test-del" data-name="heap-advantage-grows-with-scale" title="Delete this behavior test" style="margin-left:auto;font-size:0.72em;line-height:1;padding:2px 6px">✕</button>
       </div>
       <div style="margin-top: 6px; font-size: 0.95em;">The multi-rate advantage should grow with process count. Measured 0.98× @P=4 → 1.64× @P=256 (crossover ~P=50-64) → PASS. Larger P (optimize: 4.8×@100→46×@1000) cited.</div>
       
@@ -1296,10 +1604,72 @@ pass_if: {"detail": "speedup(large P) \u003e speedup(small P)", "op": "threshold
       
       
       
+      <details class="study-bt-grading" data-test-name="heap-advantage-grows-with-scale" style="margin-top:6px; font-size:0.82em">
+        <summary class="muted" style="cursor:pointer; color:#2563eb">✎ Edit grading</summary>
+        <form class="study-bt-grading-form" onsubmit="return _submitStudyBehaviorTestGrading(this)"
+              data-name="heap-advantage-grows-with-scale"
+              style="display:flex;flex-direction:column;gap:8px;max-width:620px;margin-top:8px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:4px">
+          <label style="color:#475569">Measure
+            <span class="muted" style="font-weight:normal">— a measure/observable name defined on this study's composite (e.g. <code>final_biomass</code>)</span><br>
+            <input name="measure" value=""
+                   placeholder="measure name on the composite module"
+                   style="width:100%;font-size:0.9em;padding:3px 6px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="color:#475569">Passes if<br>
+              <select name="op" class="study-bt-grading-op" onchange="_studyBtGradingToggle(this)" style="font-size:0.9em;padding:3px 6px">
+                <option value="&lt;=">≤ at most</option>
+                <option value="&gt;=">≥ at least</option>
+                <option value="band">within band [low, high]</option>
+                <option value="tol">within tolerance (target ± tol)</option>
+              </select></label>
+            <label class="study-bt-grading-f-value" style="color:#475569">value<br>
+              <input name="value" type="number" step="any" style="width:120px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-low" style="color:#475569;display:none">low<br>
+              <input name="low" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-high" style="color:#475569;display:none">high<br>
+              <input name="high" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-target" style="color:#475569;display:none">target<br>
+              <input name="target" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+            <label class="study-bt-grading-f-tol" style="color:#475569;display:none">tolerance<br>
+              <input name="tolerance" type="number" step="any" style="width:100px;font-size:0.9em;padding:3px 6px"></label>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="action-btn" style="font-size:0.82em">Save grading</button>
+            <span class="muted" style="font-size:0.78em">then click “Run tests” above to grade against the latest run</span>
+          </div>
+          <div class="study-bt-grading-status muted" style="font-size:0.8em"></div>
+        </form>
+      </details>
+      
+      
+      
+      
     </li>
     
   </ul>
   
+
+  
+  <div id="study-behavior-test-authoring" style="margin-top:14px">
+    <h3 class="overview-label" style="font-size:0.95em">Declare a behavior test</h3>
+    <form class="study-behavior-test-add-form" onsubmit="return _submitStudyBehaviorTestAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:220px">Test name<br>
+          <input name="name" required placeholder="e.g. daughters-hydrated"
+                 style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <label style="font-size:0.78em;color:#475569">Classification<br>
+          <select name="classification" style="font-size:0.82em;padding:3px 6px">
+            <option value="primary">primary</option>
+            <option value="secondary">secondary</option>
+          </select></label>
+      </div>
+      <textarea name="description" rows="2"
+                placeholder="What behavior do you expect? (the test's intent — the measure is added later via /tests)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div><button type="submit" class="action-btn" style="font-size:0.82em">+ Declare a behavior test</button></div>
+    </form>
+    <div class="study-behavior-test-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
   </div>
   </div>
 
@@ -1507,6 +1877,63 @@ pass_if: {"detail": "speedup(large P) \u003e speedup(small P)", "op": "threshold
   </div>
 
   
+  <div class="overview-section" id="study-findings-authoring">
+    <h2 class="overview-label">Record a finding</h2>
+    
+    <ul class="synthesis-list" style="margin:0 0 12px">
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        
+        <span>[same-rate/Ray] n_instances=8, 16 CPUs: serial 1.189s → Ray 0.158s = 7.52x real speedup (backend=ray, speedup_claimed=true). <span class="muted small">(novel)</span></span>
+      </li>
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        
+        <span>[same-rate/Ray] libroadrunner does NOT release the GIL during .simulate() (8-instance ThreadPool = 0.99x), so Ray&#39;s separate OS processes are the only path; in-process parallel_processes backfires for this CVODE-wrapping work. <span class="muted small">(novel)</span></span>
+      </li>
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        
+        <span>[multi-rate/heap] Scan and heap are bit-identical at every measured P — multirate_scaling records a per-N bit_identical flag (np.array_equal of the two schedulers&#39; final state across every instance store), True at each of P=4..256, and a dedicated test asserts it across the measured Ns (not just the small-N case). #270 changes only the order in which due processes are popped, never the math. The multi-rate composite is uncoupled (independent monoliths, empty inputs), so there is no split-coupling divergence to confound the timing. <span class="muted small">(novel)</span></span>
+      </li>
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        
+        <span>[multi-rate/heap] Measured scan vs heap run() wall-clock (median of 3, construction excluded), geometric intervals i_fast=H/(3P)..i_slow=3H, H=20: P=4 scan=0.0082s heap=0.0083s (0.98x); P=16 0.0468s / 0.0492s (0.95x); P=64 0.419s / 0.371s (1.13x); P=128 1.555s / 1.280s (1.22x); P=256 6.598s / 4.019s (1.64x). The heap/scan speedup rises monotonically with P and crosses over near P~50-64. <span class="muted small">(novel)</span></span>
+      </li>
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        
+        <span>[multi-rate/heap] Honesty: heap is ~5% SLOWER at tiny P (P=4,16) — the event-heap bookkeeping has nothing to gain when the per-tick scan is trivially short — exactly #270&#39;s documented single-rate penalty. The win is modest (&lt;=1.64x) at the P a test can afford because the real libroadrunner/CVODE update per due process dominates the per-tick Python scan at small P (measured crossover ~P=50-64). #270&#39;s cheap-process micro-benchmark (where the scheduler is the whole cost) is 4.8x@P=100 rising to 46x@P=1000; ensemble-and-multirate reproduces the TREND with real integrator instances, not those multipliers. <span class="muted small">(novel)</span></span>
+      </li>
+      
+      <li style="display:flex;align-items:flex-start;gap:8px">
+        
+        <span>[multi-rate/heap] Scheduler API used (#270): the strategy is the &#34;scheduler&#34; CONFIG FIELD on the Composite (Composite({&#34;state&#34;: doc, &#34;scheduler&#34;: &#34;heap&#34;|&#34;scan&#34;|&#34;auto&#34;}, core=core)); &#34;auto&#34; (the default) picks heap only when more than one distinct process interval is present. ensemble-and-multirate selects &#34;scan&#34; vs &#34;heap&#34; explicitly to measure both. <span class="muted small">(novel)</span></span>
+      </li>
+      
+    </ul>
+    
+    <form class="study-finding-add-form" onsubmit="return _submitStudyFindingAdd(this)" style="display:flex;flex-direction:column;gap:8px;max-width:680px">
+      <textarea name="statement" required rows="2" placeholder="What did this study show? (one sentence)"
+                style="font-size:0.9em;padding:6px 8px;resize:vertical"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label style="font-size:0.78em;color:#475569">Status<br>
+          <select name="status" style="font-size:0.82em;padding:3px 6px">
+            <option value="novel">novel</option>
+            <option value="confirms">confirms literature</option>
+            <option value="partial">partial</option>
+            <option value="contradicts">contradicts</option>
+          </select></label>
+        <label style="font-size:0.78em;color:#475569;flex:1;min-width:200px">Why / mechanism (optional)<br>
+          <input name="explanation" style="width:100%;font-size:0.82em;padding:3px 6px"></label>
+        <button type="submit" class="action-btn" style="font-size:0.82em">+ Add finding</button>
+      </div>
+    </form>
+    <div class="study-finding-add-status muted" style="font-size:0.8em;margin-top:4px"></div>
+  </div>
+
+  
   <div class="overview-section"><h2 class="overview-label">Follow-ups &amp; decisions</h2>
 
     
@@ -1528,11 +1955,11 @@ pass_if: {"detail": "speedup(large P) \u003e speedup(small P)", "op": "threshold
 </section>
 
 </main>
-<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-sbml-decomposition", inputsDownloadBase: "https://github.com/vivarium-collective/viva-sbml-decomposition/raw/main", provenance: {"repo_slug": "vivarium-collective/viva-sbml-decomposition", "repo_url": "https://github.com/vivarium-collective/viva-sbml-decomposition", "commit": "f2809fdacfee7c92a135d05123a7a889598936cb", "commit_url": "https://github.com/vivarium-collective/viva-sbml-decomposition/commit/f2809fdacfee7c92a135d05123a7a889598936cb", "branch": "main", "lockfile": "uv.lock@70f04d6f3931", "generated_at": "2026-12-14 03:00 UTC"} };</script>
-<script src="/assets/data-source.js"></script>
-<script src="/assets/toast.js"></script>
+<script>window.__DASH_CONFIG__ = { mode: "snapshot", interactiveUrl: "https://github.com/vivarium-collective/viva-sbml-decomposition", inputsDownloadBase: "https://github.com/vivarium-collective/viva-sbml-decomposition/raw/main/workspace", provenance: {"repo_slug": "vivarium-collective/viva-sbml-decomposition", "repo_url": "https://github.com/vivarium-collective/viva-sbml-decomposition", "commit": "f2809fdacfee7c92a135d05123a7a889598936cb", "commit_url": "https://github.com/vivarium-collective/viva-sbml-decomposition/commit/f2809fdacfee7c92a135d05123a7a889598936cb", "branch": "main", "lockfile": "uv.lock@70f04d6f3931", "generated_at": "2026-12-14 03:14 UTC"} };</script>
+<script>(function(){var SHELL="https://vivaworkbench.org/app/assets/",BAKED="/assets/";var F=["data-source.js", "backend-features.js", "rerun-link.js", "toast.js", "configure-run.js", "perfetto-open.js", "sim-table.js", "loom-embed.js", "composite-card.js", "checklist-select.js", "progress-track.js", "comparison-view.js", "sms-launch.js", "study-detail.js", "study-feedback.js", "inline-edit.js", "capability-dock.js"],base=SHELL;try{var x=new XMLHttpRequest();x.open('HEAD',SHELL+F[0],false);x.send();if(!(x.status>=200&&x.status<400))base=BAKED;}catch(e){base=BAKED;}(function nx(i){if(i>=F.length)return;var s=document.createElement('script');s.src=base+F[i];s.onload=function(){nx(i+1);};s.onerror=function(){if(base!==BAKED){var b=document.createElement('script');b.src=BAKED+F[i];b.onload=function(){nx(i+1);};b.onerror=function(){nx(i+1);};document.head.appendChild(b);}else{nx(i+1);}};document.head.appendChild(s);})(0);})();</script>
 <script>
 window._studyName = "ensemble-and-multirate";
+window.__STUDY_INVESTIGATION__ = "sbml-decomposition";  // owning investigation (feedback save routing)
 window._study = null;  // populated by _bootstrapStudy() in study-detail.js
 
 // Save handler for the Conditions → Model settings editable rows.
@@ -1643,9 +2070,6 @@ function _seedFollowupProposal(parent, proposalId) {
 window._seedFollowupStudy = _seedFollowupStudy;
 window._seedFollowupProposal = _seedFollowupProposal;
 </script>
-<script src="/assets/configure-run.js"></script>
-<script src="/assets/perfetto-open.js"></script>
-<script src="/assets/sim-table.js"></script>
 <!-- composite-card.js: shared composite-card renderer (extracted from
      walkthrough.js, study-spine-reorg Task 6) — the Model tab uses
      _renderCompositeCardFull to show the SAME rich card the Modules/
@@ -1655,12 +2079,10 @@ window._seedFollowupProposal = _seedFollowupProposal;
      which this iframe does NOT load). composite-card.js's _pcardToggleSec needs
      it to MOUNT a composite's loom — without it, opening a composite from a
      Model card stays stuck on "Resolving composite…". -->
-<script src="/assets/loom-embed.js"></script>
-<script src="/assets/composite-card.js"></script>
-<script src="/assets/checklist-select.js"></script>
-<script src="/assets/progress-track.js"></script>
-<script src="/assets/comparison-view.js"></script>
-<script src="/assets/study-detail.js"></script>
+<!-- The backend launch plugin's script (remote-pinned dispatch + the
+     "Dispatch composite" panel), quarantined out of study-detail.js. Loaded
+     BEFORE it: study-detail.js calls window.SmsLaunch.mount() while it loads,
+     and runs local-only when the file is absent. -->
 <script>
 // Re-assert the refresh-aware seed handlers AFTER study-detail.js (which
 // defines its own navigate-away _seedFollowupStudy). The embedded
@@ -1670,7 +2092,7 @@ window._seedFollowupProposal = _seedFollowupProposal;
 </script>
 <script>
 (function () {
-  // Task 8: the Configure & Run mount and the remote-run (smsvpctest) panel
+  // Task 8: the Configure & Run mount and the remote-run panel
   // were both removed from the Simulate tab — launching now lives entirely
   // in the header buttons (Reproduce / Run current spec). This block used
   // to also mount ConfigureRun into the (now-deleted) mount div and, in an
@@ -1697,6 +2119,8 @@ window._seedFollowupProposal = _seedFollowupProposal;
     if (reproduceBtn) reproduceBtn.style.display = "none";
     var runCurrentBtn = document.getElementById("study-run-current-spec");
     if (runCurrentBtn) runCurrentBtn.style.display = "none";
+    // What a reader may re-run goes to compose-api's own run page (static/rerun-link.js).
+    if (window.RerunLink) window.RerunLink.mount(document.getElementById("study-published-rerun"), window._studyName);
   }
 })();
 </script>
