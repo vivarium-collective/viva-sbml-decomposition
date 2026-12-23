@@ -57,6 +57,15 @@ def rust_frontier_probe(*, viva_core_python: str | None = None, n_steps: int = 5
     """Attempt to run `native_composite` through viva-core. Never raises."""
     result = _base_result()
     path = viva_core_python or _DEFAULT_VIVA_CORE_PY
+    # An explicitly requested bindings path that doesn't exist means viva-core is
+    # not available *from the directed source*. Report unavailable instead of
+    # silently falling back to an ambient (now pip-installed) viva-core — otherwise
+    # the probe can no longer model "no viva-core here" once the package is in the
+    # environment, which is exactly the degradation contract the probe promises.
+    if viva_core_python is not None and not os.path.isdir(viva_core_python):
+        result["ode_note"] = (
+            f"{_ODE_NOTE} (viva_core bindings path not found: {viva_core_python})")
+        return result
     try:
         if path and os.path.isdir(path) and path not in sys.path:
             sys.path.insert(0, path)
